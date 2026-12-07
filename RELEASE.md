@@ -1,0 +1,17 @@
+# Wujie 14X Battery Control v1.0.0
+
+## English
+
+- First public release of the standalone Windows x64 GUI and CLI for Mechrevo WUJIE14XA, Ryzen 7 8845HS, BIOS `N.1.14MRO50`, EC `2.12`.
+- On first launch, the app checks the Windows display language preference list and chooses English or Simplified Chinese. If neither matches, it uses English. It saves the result and uses your saved choice at subsequent launches. Change it with **Language** in the GUI or `language en` / `language zh-CN` in the CLI.
+- A 90% trial at 96% state of charge stopped charging on AC, from 24.04 W to 0 W. The setting survived AC unplug and reconnect, Modern Standby, and a Windows restart with sign-in auto-apply off. The hardware report records what still needs verification.
+
+Extract the Windows x64 installer ZIP and run Setup. The package includes a SHA-256 checklist, a verification script, and the public certificate for its self-signed signature. Setup runs for the current user and requires the existing OEM ACPI driver and .NET 10 Desktop Runtime. [Installation guide](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [Hardware test report](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)
+
+## 简体中文
+
+- 面向机械革命 WUJIE14XA、Ryzen 7 8845HS、BIOS `N.1.14MRO50`／EC `2.12` 的首个公开 Windows x64 GUI 和 CLI。
+- 首次启动按 Windows 显示语言的优先顺序选择简体中文或英文，找不到受支持的语言时使用英文。首次选择和之后的手动选择都会保存，下次启动直接读取。可以在 GUI 的「语言」菜单切换，也可以用 CLI 的 `language en` 或 `language zh-CN`。
+- 90% 实机试验中，电量 96% 且接电时的充电功率从 24.04 W 降到 0 W。关闭登录自动应用后，拔插电源、现代待机唤醒和 Windows 重启均保留了该上限。其余测试状态见报告。
+
+解压 Windows x64 安装 ZIP 后运行安装程序。ZIP 附有 SHA-256 校验和、校验脚本及自签名所用的公钥证书。安装范围是当前用户，需要已安装的 OEM ACPI 驱动和 .NET 10 桌面运行时。[安装说明](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [实际测试报告](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)

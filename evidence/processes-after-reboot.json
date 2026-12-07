@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "GCUBridge",
+    "Id": 6408
+  },
+  {
+    "Name": "GCUService",
+    "Id": 14980
+  },
+  {
+    "Name": "Mechrevo14x.CurveControl",
+    "Id": 20308
+  },
+  {
+    "Name": "Mechrevo14x.CurveGui",
+    "Id": 21164
+  },
+  {
+    "Name": "Mechrevo14x.Login",
+    "Id": 20012
+  },
+  {
+    "Name": "SystrayComponent",
+    "Id": 19964
+  }
+]

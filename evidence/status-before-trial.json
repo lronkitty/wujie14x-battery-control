@@ -1,0 +1,41 @@
+{
+  "Time": "2026-12-07T23:26:23.9395746+10:00",
+  "Firmware": {
+    "Model": "WUJIE14XA",
+    "Board": "WUJIE14-GX4HRXL",
+    "Bios": "N.1.14MRO50",
+    "Major": 2,
+    "Minor": 12,
+    "Ec": "2.12",
+    "Supported": true
+  },
+  "Battery": {
+    "Percent": 100,
+    "Online": true,
+    "Charging": false,
+    "Discharging": false,
+    "Critical": false,
+    "ChargeMilliwatts": null,
+    "DischargeMilliwatts": null,
+    "RemainingMilliwattHours": 80080,
+    "Safe": false
+  },
+  "Ec": {
+    "ChargeMode": 40,
+    "Live": 0,
+    "Gate": 34,
+    "State": 7,
+    "OtherState": 255,
+    "PerformanceMode": 0,
+    "FanControl": 0,
+    "Protection": 0,
+    "Boost": 0,
+    "Soc": 100,
+    "PowerFields": "2D 2D 32 00 00 00 00 00 00 00 00",
+    "Limit": 0,
+    "GateOpen": false,
+    "Inhibited": false
+  },
+  "Error": null,
+  "LimitText": "\u5141\u8BB8\u5145\u81F3 100%\uFF08\u65E0\u9650\u5236\u4F4E\u4E0A\u9650\uFF09"
+}

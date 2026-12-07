@@ -1,0 +1,45 @@
+{
+  "Time": "2026-12-07T23:41:10.3224821+10:00",
+  "Firmware": {
+    "Model": "WUJIE14XA",
+    "Board": "WUJIE14-GX4HRXL",
+    "Bios": "N.1.14MRO50",
+    "Major": 2,
+    "Minor": 12,
+    "Processor": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "Ec": "2.12",
+    "Supported": true
+  },
+  "Battery": {
+    "Percent": 96,
+    "Online": true,
+    "Charging": true,
+    "Discharging": false,
+    "Critical": false,
+    "ChargeMilliwatts": 24038,
+    "DischargeMilliwatts": 0,
+    "RemainingMilliwattHours": 76877,
+    "Safe": true
+  },
+  "Ec": {
+    "ChargeMode": 40,
+    "Live": 0,
+    "Gate": 34,
+    "State": 7,
+    "OtherState": 255,
+    "PerformanceMode": 0,
+    "FanControl": 0,
+    "Protection": 0,
+    "Boost": 0,
+    "Soc": 96,
+    "PowerFields": "2D 2D 32 00 00 00 00 00 00 00 00",
+    "Fan1Rpm": 2495,
+    "Fan2Rpm": 2167,
+    "CpuCelsius": 58,
+    "Limit": 0,
+    "GateOpen": false,
+    "Inhibited": false
+  },
+  "Error": null,
+  "LimitText": "\u5141\u8BB8\u5145\u81F3 100%\uFF08\u65E0\u9650\u5236\u4F4E\u4E0A\u9650\uFF09"
+}

@@ -1,0 +1,28 @@
+{
+  "phase": "read-only initial OEM driver probe",
+  "manufacturer": "MECHREVO",
+  "model": "WUJIE14XA",
+  "board": "WUJIE14-GX4HRXL",
+  "processor": "AMD Ryzen 7 8845HS",
+  "bios": "N.1.14MRO50",
+  "ec": "2.12",
+  "registers": {
+    "07A6": "28",
+    "07B9": "00",
+    "0742": "22",
+    "07C3": "07",
+    "0770": "FF",
+    "0751": "00",
+    "04AB": "63"
+  },
+  "storedLimit087F": null,
+  "windowsBattery": {
+    "online": true,
+    "charging": true,
+    "critical": false,
+    "initialChargeRateMilliwatts": 7289,
+    "subsequentChargeRateMilliwatts": 6728
+  },
+  "readIoctl": "0x9C40A488",
+  "ecWriteCalls": 0
+}

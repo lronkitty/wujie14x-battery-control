@@ -1,0 +1,20 @@
+[
+  {
+    "Time": "2026-12-07T23:42:36.6054437+10:00",
+    "Id": 105,
+    "EventData": [
+      "AcOnline=true",
+      "RemainingCapacity=76877",
+      "FullChargeCapacity=80080"
+    ]
+  },
+  {
+    "Time": "2026-12-07T23:42:16.3360558+10:00",
+    "Id": 105,
+    "EventData": [
+      "AcOnline=false",
+      "RemainingCapacity=76877",
+      "FullChargeCapacity=80080"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$setup = Join-Path $PSScriptRoot 'Wujie14X-BatteryControl-Setup-x64.exe'
+$certificate = Join-Path $PSScriptRoot 'Wujie14X-BatteryControl-CodeSigning.cer'
+if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne '@SETUP_SHA256@' -or
+    (Get-FileHash -LiteralPath $certificate -Algorithm SHA256).Hash -ne '@CERT_SHA256@') {
+    throw 'Installer or certificate checksum mismatch.'
+}
+$signature = Get-AuthenticodeSignature -LiteralPath $setup
+if ($signature.SignerCertificate.Thumbprint -ne '@THUMBPRINT@' -or
+    $signature.Status -notin 'Valid', 'NotTrusted', 'UnknownError') {
+    throw "Installer signature verification failed ($($signature.Status))."
+}
+Write-Output "Installer and certificate SHA-256 checks passed. Authenticode status: $($signature.Status)."

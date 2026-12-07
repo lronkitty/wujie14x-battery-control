@@ -1,0 +1,42 @@
+[
+  {
+    "Time": "2026-12-07T23:43:56.8385194+10:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Touchpad."
+  },
+  {
+    "Time": "2026-12-07T23:43:33.7568930+10:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Screen Off Request."
+  },
+  {
+    "Time": "2026-12-07T23:43:22.6048568+10:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  },
+  {
+    "Time": "2026-12-07T23:42:57.1289495+10:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "Time": "2026-12-07T23:42:57.1279208+10:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "Time": "2026-12-07T23:42:56.0764677+10:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "Time": "2026-12-07T23:42:56.0751929+10:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "Time": "2026-12-07T23:42:55.9338299+10:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Power Button."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "ChargeMode": 40,
+  "Live": 218,
+  "Gate": 38,
+  "State": 4,
+  "OtherState": 255,
+  "PerformanceMode": 0,
+  "FanControl": 0,
+  "Protection": 0,
+  "Boost": 0,
+  "Soc": 96,
+  "PowerFields": "2D 2D 32 00 00 00 00 00 00 00 00",
+  "Fan1Rpm": 2489,
+  "Fan2Rpm": 2171,
+  "CpuCelsius": 61,
+  "Limit": 90,
+  "GateOpen": true,
+  "Inhibited": true
+}
