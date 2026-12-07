@@ -17,6 +17,8 @@
 
 本机的 OEM 驱动提供 `\\.\ACPIDriver`，和风扇项目使用同一个协议。读通道需要以读写访问权限打开设备句柄，程序的状态模式只调用读 IOCTL `0x9C40A488`。变更模式使用 OEM 的 `0x9C40A48C`，并且只允许对 `07B9` 和受状态限制的 `07C3` 发起写入。两次初始只读探测确认，本机的纯读权限句柄会被读 IOCTL 以 Windows 错误 5 拒绝，使用 OEM 项目相同句柄模式后返回 4 字节有效数据。 [Windows 风扇项目](https://github.com/lronkitty/wujie14x-fan-curves/blob/f532cc714af3e1987d181b90214eda73fce172f5/src/Mechrevo14x.CurveControl/Hardware.cs#L154)
 
+该设备接口及读写操作码来自原厂驱动。minortex 在 `mech-forza-control` 的早期提交中已公开了调用同一接口的 Python 工具，并记录了官方控制中心的调用链。 [早期 Windows 实现](https://github.com/minortex/mech-forza-control/blob/98e29c5131eeb9cd834419739e6596548ed23b82/tools/ec_rw.py) · [原厂调用链分析](https://github.com/minortex/mech-forza-control/blob/2b39842de4199ea0d809bed37e240ddcac82cc43/docs/llm/ec-setting-controls.md#L52-L62)
+
 原作者脚本在上限门控关闭且平台状态为 `07/FF` 时，将实时上限写入 EC，再短暂满足平台状态判定，使 EC 自己打开门控并保存上限。移植将上限参数化，沿用固件的停充状态位，并在门控已打开时避免再次切换平台状态。作者的日志提到读隐藏副本，随附脚本实际以恢复平台状态后的实时上限和门控读回作为检查。Windows 移植也照此执行，并独立记录 Windows 电池功率。 [原始修复日志与脚本](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [原始 ACPI 跟踪](https://gist.github.com/w568w/b2fc5f9d1f4dff13efe751abec27b396)
 
 从本机已有的 `N.1.14MRO50` OEM 升级包解出并复查的 `BIOS.bin`，SHA-256 为 `0017FC530D2B8E5C35CD77BC4E817C009910DAFA92750171EC5D220DDB72724B`。其中从容器偏移 `0x1356C04` 开始的充电代码匹配原作者描述。先检查平台 ID 4/5 或有效的内部上限，之后写门控位。后续以 `04AB` 和实时上限决定停充位，超出范围时清停充位，并沿固件分支同步内部副本。样本还包含另一段相似的固件代码，故不从容器偏移推断运行时地址。兼容性结论以本机实测为准。 [现有固件分析](https://github.com/minortex/ec_reverse/blob/ef88b03b245f06d15cb851ab97d175e7fcdf51b3/docs/05-calibration-and-limits.md)

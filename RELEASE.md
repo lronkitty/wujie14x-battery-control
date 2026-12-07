@@ -8,7 +8,7 @@
 
 Extract the Windows x64 installer ZIP and run Setup. The package includes a SHA-256 checklist, a verification script, and the public certificate for its self-signed signature. Setup runs for the current user and requires the existing OEM ACPI driver and .NET 10 Desktop Runtime. [Installation guide](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [Hardware test report](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)
 
-The Windows port is based on w568w’s original fix. It adapts the MIT-licensed OEM EC transport from lronkitty’s `wujie14x-fan-curves` and draws on Minortex’s public firmware research. [Original fix](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [Credits and licenses](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)
+The Windows port is based on w568w’s original fix. Its C# transport adapts the MIT-licensed `OemEc` from lronkitty’s `wujie14x-fan-curves`. The underlying OEM driver interface was publicly demonstrated earlier by minortex in `mech-forza-control`. [Original fix](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [Earlier Windows implementation](https://github.com/minortex/mech-forza-control/blob/98e29c5131eeb9cd834419739e6596548ed23b82/tools/ec_rw.py) · [Credits and licenses](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)
 
 ## 简体中文
 
@@ -18,4 +18,4 @@ The Windows port is based on w568w’s original fix. It adapts the MIT-licensed 
 
 解压 Windows x64 安装 ZIP 后运行安装程序。ZIP 附有 SHA-256 校验和、校验脚本及自签名所用的公钥证书。安装范围是当前用户，需要已安装的 OEM ACPI 驱动和 .NET 10 桌面运行时。[安装说明](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [实际测试报告](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)
 
-Windows 移植基于 w568w 的原始修复方案，复用 lronkitty 的 `wujie14x-fan-curves` 中 MIT 许可的 OEM EC 通信代码，并参考 Minortex 的公开固件分析。 [原始修复](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [完整署名和许可](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)
+Windows 移植基于 w568w 的原始修复方案。C# 通信层改编自 lronkitty 的 `wujie14x-fan-curves` 中 MIT 许可的 `OemEc`。底层是原厂驱动接口，minortex 更早已在 `mech-forza-control` 中公开实现。 [原始修复](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [早期 Windows 实现](https://github.com/minortex/mech-forza-control/blob/98e29c5131eeb9cd834419739e6596548ed23b82/tools/ec_rw.py) · [完整署名和许可](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)
