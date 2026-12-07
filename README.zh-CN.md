@@ -6,6 +6,8 @@
 
 适用于机械革命无界 14X AMD 8845HS（WUJIE14XA）的一次性 Windows 充电上限工具。GUI 和 CLI 共用一个 EC 后端，复用本机已安装的机械革命 OEM 驱动。开发与测试状态见 [实际测试报告](TEST-REPORT.md)，设备范围见 [兼容性](COMPATIBILITY.md)。
 
+**固件要求**：WUJIE14XA、WUJIE14-GX4HRXL 主板和 Ryzen 7 8845HS，且 BIOS 为 **`N.1.14MRO50`**、EC 为 **2.12**。工具从 Windows SMBIOS 读取实际 EC 版本，版本无法读取或任何一项不匹配时，拒绝全部 EC 读写。GUI 仍显示 Windows 电池信息，CLI 的 `status` 显示检测结果与要求并返回退出码 1。设置、禁用、恢复和登录自动应用均受同一固件检查约束。
+
 ## 启动
 
 在 [GitHub Releases](https://github.com/lronkitty/wujie14x-battery-control/releases/latest) 下载安装 ZIP。解压后运行安装程序，或直接使用本地构建出的两个 EXE。 [安装说明](installer/INSTALL.md)
@@ -40,6 +42,10 @@
 
 每个 `plan` 命令只读取硬件并保存一份本机快照。预览有效期为 15 分钟，新预览替换旧编号。应用前重新核对设备、EC 字段和供电。变更需要接入稳定的电源、电量至少 10%，且 Windows 电池状态、EC 电量和保护位都通过检查。正在脱离 AC、确认对话框打开过久、或原厂控制中心在预览后变更相关状态时，需要重新预览。
 
+## 配套风扇曲线工具
+
+想查看双风扇转速或编辑风扇曲线，可以使用 **Wujie 14X Fan Curves**。请以该项目自己的固件要求为准。本工具的 Windows EC 通信层也改编自其 C# `OemEc` 封装。 [风扇曲线工具](https://github.com/lronkitty/wujie14x-fan-curves) · [C# EC 通信源码](https://github.com/lronkitty/wujie14x-fan-curves/blob/f532cc714af3e1987d181b90214eda73fce172f5/src/Mechrevo14x.CurveControl/Hardware.cs#L154)
+
 ## 恢复
 
 每次变更先把精确原始字节与计划写入 `%LOCALAPPDATA%\wujie14x-battery-control`。恢复记录绑定本机、主板及 BIOS/EC 配置。程序用 `finally` 恢复临时平台状态，独立的中断记录覆盖异常进程退出后的恢复。应用后保留前后读数。若出现中断，请重新接好电源，打开 GUI 的「中断恢复」或运行 `plan recover`，核对预览后确认。若平台状态或上限被外部程序改成了记录之外的值，工具保留现场并停止，以免覆盖外部变化。
@@ -56,6 +62,8 @@
 .\build.ps1 -Dotnet 'C:\path\to\dotnet.exe'
 # 安装 ZIP 另需 Inno Setup 6.5 或更新版本
 .\build-installer.ps1 -InnoSetup 'C:\path\to\ISCC.exe'
+# 编译后运行固件检查测试，无需访问 EC
+.\tests\firmware-gate.ps1
 ```
 
 `dist` 下生成独立的 GUI 和 CLI 单文件程序及校验和。两份 EXE 复用已安装的 Runtime 和 OEM 驱动。源码分别在 `src/Gui`、`src/Cli` 和 `src/Core`。寄存器定义、证据口径与出处见 [寄存器映射](REGISTER-MAP.md)。OEM 通信代码改编自 MIT 许可的 [wujie14x-fan-curves](https://github.com/lronkitty/wujie14x-fan-curves/tree/f532cc714af3e1987d181b90214eda73fce172f5)，许可见 [LICENSE](LICENSE)。

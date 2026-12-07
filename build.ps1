@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Dotnet = 'dotnet', [string]$Version = '1.0.0')
+param([string]$Dotnet = 'dotnet', [string]$Version = '1.0.1')
 
 $ErrorActionPreference = 'Stop'
 $encoding = [Text.UTF8Encoding]::new($false)

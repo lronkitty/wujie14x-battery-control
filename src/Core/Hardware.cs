@@ -10,10 +10,29 @@ namespace WujieBattery;
 
 public sealed record Firmware(string Model, string Board, string Bios, int Major, int Minor, string Processor)
 {
-    public string Ec => $"{Major}.{Minor:D2}";
-    public bool Supported => Model == "WUJIE14XA" && Board == "WUJIE14-GX4HRXL" &&
-        Bios == "N.1.14MRO50" && Major == 2 && Minor == 12 &&
-        Processor.Contains("AMD Ryzen 7 8845HS", StringComparison.OrdinalIgnoreCase);
+    private const string RequiredModel = "WUJIE14XA";
+    private const string RequiredBoard = "WUJIE14-GX4HRXL";
+    private const string RequiredProcessor = "AMD Ryzen 7 8845HS";
+    private const string RequiredBios = "N.1.14MRO50";
+    private const int RequiredMajor = 2;
+    private const int RequiredMinor = 12;
+
+    public string Ec => Major is >= 0 and < 255 && Minor is >= 0 and < 255
+        ? $"{Major}.{Minor:D2}" : Language.T("未知", "unknown");
+
+    public bool Supported => Model == RequiredModel && Board == RequiredBoard && Bios == RequiredBios &&
+        Major == RequiredMajor && Minor == RequiredMinor &&
+        Processor.Contains(RequiredProcessor, StringComparison.OrdinalIgnoreCase);
+
+    internal void RequireSupported()
+    {
+        if (Supported) return;
+        string expected = $"{RequiredModel} / {RequiredBoard} / {RequiredProcessor} / BIOS {RequiredBios} / EC {RequiredMajor}.{RequiredMinor:D2}";
+        string detected = $"{Model} / {Board} / {Processor} / BIOS {Bios} / EC {Ec}";
+        throw new InvalidOperationException(Language.T(
+            $"已拒绝 EC 访问。\n要求 {expected}\n检测到 {detected}",
+            $"EC access refused.\nRequired {expected}\nDetected {detected}"));
+    }
 
     internal static Firmware Read()
     {
@@ -21,16 +40,23 @@ public sealed record Firmware(string Model, string Board, string Bios, int Major
         string Value(string name) => key?.GetValue(name) as string ?? "?";
         using var cpu = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
         string processor = (cpu?.GetValue("ProcessorNameString") as string)?.Trim() ?? "?";
-        using var query = new ManagementObjectSearcher("SELECT EmbeddedControllerMajorVersion, EmbeddedControllerMinorVersion FROM Win32_BIOS");
-        using var results = query.Get();
-        foreach (ManagementObject item in results)
+        try
         {
-            using (item)
+            using var query = new ManagementObjectSearcher("SELECT EmbeddedControllerMajorVersion, EmbeddedControllerMinorVersion FROM Win32_BIOS");
+            using var results = query.Get();
+            foreach (ManagementObject item in results)
             {
-                return new(Value("SystemProductName"), Value("BaseBoardProduct"), Value("BIOSVersion"),
-                    Convert.ToInt32(item["EmbeddedControllerMajorVersion"] ?? -1),
-                    Convert.ToInt32(item["EmbeddedControllerMinorVersion"] ?? -1), processor);
+                using (item)
+                {
+                    return new(Value("SystemProductName"), Value("BaseBoardProduct"), Value("BIOSVersion"),
+                        Convert.ToInt32(item["EmbeddedControllerMajorVersion"] ?? -1),
+                        Convert.ToInt32(item["EmbeddedControllerMinorVersion"] ?? -1), processor);
+                }
             }
+        }
+        catch (Exception ex) when (ex is ManagementException or COMException or UnauthorizedAccessException)
+        {
+            // An unreadable EC version must fail the same gate as an unsupported version.
         }
         return new(Value("SystemProductName"), Value("BaseBoardProduct"), Value("BIOSVersion"), -1, -1, processor);
     }
@@ -129,7 +155,7 @@ internal sealed class OemEc : IDisposable
 
     internal OemEc(Firmware firmware, bool writes = false)
     {
-        if (!firmware.Supported) throw new InvalidOperationException(Language.T("当前机型、主板或 BIOS/EC 组合无对应方案。", "This model, motherboard, or BIOS/EC combination is unsupported."));
+        firmware.RequireSupported();
         this.writes = writes;
         using var driver = File.OpenRead(Path.Combine(Environment.SystemDirectory, "drivers", "UWACPIDriver.sys"));
         if (Convert.ToHexString(SHA256.HashData(driver)) != ExpectedDriver)

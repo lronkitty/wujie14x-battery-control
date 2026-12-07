@@ -1,5 +1,10 @@
 # 本机实际测试报告
 
+## v1.0.1 EC version gate · EC 版本检查
+
+- 模拟通过：支持的原厂配置识别成功。对 EC 2.08、1.32、2.13、无法读取、SMBIOS 未知标记，以及 BIOS、机型、主板或 CPU 不匹配的 9 种场景，分别构造只读与写入 EC 访问入口。均在打开 OEM 驱动前拒绝，提示同时显示检测结果和所需配置。测试未打开 EC 句柄。
+- 本机只读复测识别 EC 2.12 / BIOS `N.1.14MRO50`，返回既有 80% 上限，登录自动应用关闭。
+
 ## v1.0.0 installer and language checks · 安装包与语言测试
 
 - 2026-12-08，首次使用英文 Windows 显示语言 `en-GB` 实测显示英文。五组语言顺序用例覆盖中文优先、英文优先、跳过不支持的语言以及英文回退。Installed build selected English on first launch on this PC. Five cases covered ordered language selection and English fallback.

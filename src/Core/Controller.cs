@@ -81,6 +81,7 @@ public sealed class Controller
 
     public void SetLogin(string? executable) => Locked(() =>
     {
+        if (executable is not null) Firmware.Read().RequireSupported();
         var settings = Settings;
         using var run = Registry.CurrentUser.CreateSubKey(RunKey);
         if (executable is null)
@@ -171,8 +172,8 @@ public sealed class Controller
         if (pending?.Plan.Id != plan.Recovering)
             throw new InvalidOperationException(Language.T("恢复记录在确认后发生变化。", "The recovery record changed after confirmation."));
         var now = Status();
-        CheckIdentity(plan, now.Firmware, Firmware.MachineKey());
         var current = now.Ec ?? throw new InvalidOperationException(now.Error);
+        CheckIdentity(plan, now.Firmware, Firmware.MachineKey());
         if (plan.Goal is < 0 or > 99 || (plan.Factory && (plan.Goal != 0 || current.ChargeMode != 0x28)) ||
             plan.Pulse != (plan.Goal > 0 && !current.GateOpen) ||
             !SameConfiguration(plan.Original, current) || plan.Original.Gate != current.Gate ||
@@ -263,7 +264,7 @@ public sealed class Controller
 
     private static void CheckIdentity(Plan plan, Firmware firmware, string machine)
     {
-        if (!firmware.Supported || plan.Firmware != firmware || plan.Machine != machine)
+        if (plan.Firmware != firmware || plan.Machine != machine)
             throw new InvalidOperationException(Language.T("快照与当前机器或固件不匹配。", "The snapshot does not match this PC or firmware."));
     }
 

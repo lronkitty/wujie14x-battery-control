@@ -1,5 +1,9 @@
 # EC 兼容性
 
+电池工具要求原厂 **EC 2.12 / BIOS `N.1.14MRO50`**，且机型、主板和处理器均匹配下表。每次状态查询或操作都会检查该配置。未知版本、读取失败或配置不匹配时，程序在打开 OEM EC 驱动句柄前拒绝访问。GUI 继续显示 Windows 电池状态，CLI `status` 显示所需和检测到的版本并返回退出码 1。设置、禁用、恢复及登录自动应用均受同一检查约束。
+
+Battery Control requires stock **EC 2.12 / BIOS `N.1.14MRO50`** and the matching model, motherboard, and processor listed below. Other profiles and unreadable EC versions are rejected before opening the OEM EC driver.
+
 | 设备与固件 | 工具行为 |
 | --- | --- |
 | WUJIE14XA / WUJIE14-GX4HRXL / Ryzen 7 8845HS / BIOS `N.1.14MRO50` / EC `2.12` | 提供读取、写入预览和显式确认入口。驱动哈希与实测配置一致，且电池和寄存器通过检查时才允许写入。以 [实际测试报告](TEST-REPORT.md) 核对硬件行为。 |

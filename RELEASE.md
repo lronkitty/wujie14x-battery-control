@@ -1,3 +1,17 @@
+# Wujie 14X Battery Control v1.0.1
+
+## English
+
+- The required firmware is **EC 2.12 with BIOS `N.1.14MRO50`** on the WUJIE14XA with the WUJIE14-GX4HRXL board and Ryzen 7 8845HS. The GUI and CLI show the detected and required profile when EC access is refused. An unknown EC version also blocks access. Enabling sign-in auto-apply now checks the same profile.
+- The documentation links to our companion tool for editing fan curves and viewing fan speeds. [Wujie 14X Fan Curves](https://github.com/lronkitty/wujie14x-fan-curves)
+
+## 简体中文
+
+- 固件要求为 **EC 2.12 和 BIOS `N.1.14MRO50`**，适用于 WUJIE14XA、WUJIE14-GX4HRXL 主板及 Ryzen 7 8845HS。版本无法读取或配置不匹配时，程序会拒绝 EC 访问，并显示检测结果与所需配置。启用登录自动应用时也会先核对同一配置。
+- 文档新增配套风扇曲线工具，可在该项目支持的配置上编辑曲线并查看转速。 [Wujie 14X Fan Curves](https://github.com/lronkitty/wujie14x-fan-curves)
+
+---
+
 # Wujie 14X Battery Control v1.0.0
 
 ## English
