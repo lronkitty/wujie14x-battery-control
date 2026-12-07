@@ -8,6 +8,8 @@
 
 Extract the Windows x64 installer ZIP and run Setup. The package includes a SHA-256 checklist, a verification script, and the public certificate for its self-signed signature. Setup runs for the current user and requires the existing OEM ACPI driver and .NET 10 Desktop Runtime. [Installation guide](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [Hardware test report](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)
 
+The Windows port is based on w568w’s original fix. It adapts the MIT-licensed OEM EC transport from lronkitty’s `wujie14x-fan-curves` and draws on Minortex’s public firmware research. [Original fix](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [Credits and licenses](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)
+
 ## 简体中文
 
 - 面向机械革命 WUJIE14XA、Ryzen 7 8845HS、BIOS `N.1.14MRO50`／EC `2.12` 的首个公开 Windows x64 GUI 和 CLI。
@@ -15,3 +17,5 @@ Extract the Windows x64 installer ZIP and run Setup. The package includes a SHA-
 - 90% 实机试验中，电量 96% 且接电时的充电功率从 24.04 W 降到 0 W。关闭登录自动应用后，拔插电源、现代待机唤醒和 Windows 重启均保留了该上限。其余测试状态见报告。
 
 解压 Windows x64 安装 ZIP 后运行安装程序。ZIP 附有 SHA-256 校验和、校验脚本及自签名所用的公钥证书。安装范围是当前用户，需要已安装的 OEM ACPI 驱动和 .NET 10 桌面运行时。[安装说明](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/installer/INSTALL.md) · [实际测试报告](https://github.com/lronkitty/wujie14x-battery-control/blob/v1.0.0/TEST-REPORT.md)
+
+Windows 移植基于 w568w 的原始修复方案，复用 lronkitty 的 `wujie14x-fan-curves` 中 MIT 许可的 OEM EC 通信代码，并参考 Minortex 的公开固件分析。 [原始修复](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [完整署名和许可](https://github.com/lronkitty/wujie14x-battery-control/blob/main/THIRD-PARTY-NOTICES.md)

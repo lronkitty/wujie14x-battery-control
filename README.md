@@ -4,6 +4,8 @@ English · [简体中文](README.zh-CN.md)
 
 A standalone Windows x64 charge-limit utility with a GUI and CLI for the Mechrevo Wujie 14X AMD (WUJIE14XA, Ryzen 7 8845HS). It reuses the existing Mechrevo OEM ACPI driver.
 
+The Windows charge-limit fix is based on w568w’s original Wujie 14XA workaround. Minortex’s EC research and charge-limit documentation helped cross-check the firmware behavior. [Original fix](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [Credits and licenses](THIRD-PARTY-NOTICES.md)
+
 ## Download and run
 
 Download the Windows x64 installer ZIP from [GitHub Releases](https://github.com/lronkitty/wujie14x-battery-control/releases/latest). Extract it, verify the package if desired, and run Setup. The app requires the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0#runtime-desktop) and the driver installed by Mechrevo Control Center. [Installation guide](installer/INSTALL.md)

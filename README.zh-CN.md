@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+本工具的 Windows 限充修复基于 w568w 提出的无界 14XA 修复方案。固件行为参考了 Minortex 的 EC 分析和充电阈值文档。 [原始修复](https://gist.github.com/w568w/957976b59906e0ce5d6c13ad342e1593) · [完整署名和许可](THIRD-PARTY-NOTICES.md)
+
 适用于机械革命无界 14X AMD 8845HS（WUJIE14XA）的一次性 Windows 充电上限工具。GUI 和 CLI 共用一个 EC 后端，复用本机已安装的机械革命 OEM 驱动。开发与测试状态见 [实际测试报告](TEST-REPORT.md)，设备范围见 [兼容性](COMPATIBILITY.md)。
 
 ## 启动
